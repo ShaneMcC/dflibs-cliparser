@@ -1,13 +1,14 @@
 plugins {
-  id 'java'
-  id 'maven'
+  id 'java-library'
   id 'maven-publish'
 }
 
 group = 'uk.org.dataforce.libs'
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
 
 sourceSets {
     main.java.srcDirs = ['src']
@@ -16,12 +17,12 @@ sourceSets {
 
 repositories {
     maven {
-        url  "https://maven.shanemcc.net/releases"
+        url = "https://maven.shanemcc.net/releases"
     }
 }
 
 dependencies {
-    compile group: 'uk.org.dataforce.libs', name: 'logger', version: '0.4.1'
+    api group: 'uk.org.dataforce.libs', name: 'logger', version: '0.4.1'
 }
 
 jar {
@@ -31,7 +32,7 @@ jar {
 
     doLast {
         copy {
-            from jar.archivePath
+            from jar.archiveFile
             into "dist/"
             rename ".*", "dflibs-cliparser.jar"
         }
@@ -39,7 +40,3 @@ jar {
 }
 
 apply from: 'gradle/publishing.gradle'
-
-task wrapper(type: Wrapper) {
-    gradleVersion = '3.3'
-}
